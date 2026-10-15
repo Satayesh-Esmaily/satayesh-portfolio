@@ -66,21 +66,21 @@ export const skillGroups = [
 export const experience = [
   {
     company: "Code to Inspire",
+    role: "QA Tester",
+    location: "Remote",
+    period: "7 months",
+    description:
+      "Junior QA Tester with hands-on experience in manual testing, bug reporting, test case execution, software quality improvement, user experience, and unit test coverage.",
+    stack: ["Manual Testing", "Unit Testing", "Bug Reporting", "Test Cases", "Quality Assurance", "Angular", "Jasmine", "Karma", "Git/GitHub"],
+  },
+  {
+    company: "Code to Inspire",
     role: "Unit Tester",
     location: "Remote",
     period: "July–September (2 months)",
     description:
       "Unit testing experience at Code to Inspire, focused on writing and running tests to verify software behavior.",
     stack: ["Unit Testing", "Jasmine", "Karma", "Angular"],
-  },
-  {
-    company: "Ghalib University",
-    role: "Designer",
-    location: "Remote",
-    period: "2023–2025",
-    description:
-      "Designed and formatted professional PowerPoint presentations for university teachers and created visually appealing materials for lectures and seminars.",
-    stack: ["PowerPoint", "Visual Design", "Presentation Design"],
   },
 ];
 
