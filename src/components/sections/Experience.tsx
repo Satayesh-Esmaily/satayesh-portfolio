@@ -12,7 +12,7 @@ export function Experience() {
           <div className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-line sm:left-[9px]" />
 
           <ol className="space-y-14">
-            {experience.map((job, i) => (
+            {experience.filter((job) => job.role !== "Designer").map((job, i) => (
               <Reveal key={job.company} delay={i * 0.08}>
                 <li className="relative pl-8 sm:pl-10">
                   <span className="absolute left-0 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-accent-soft bg-ink sm:h-[18px] sm:w-[18px]" />
