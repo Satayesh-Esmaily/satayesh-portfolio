@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Github } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download, Github } from "lucide-react";
 import { profile } from "@/lib/data";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
@@ -68,6 +68,10 @@ export function Hero() {
           </MagneticButton>
           <MagneticButton href="#contact" variant="ghost">
             Contact Me
+          </MagneticButton>
+          <MagneticButton href="/Satayesh_Esmaily_CV%20.pdf" download="Satayesh_Esmaily_CV.pdf" variant="ghost">
+            Download CV
+            <Download size={16} />
           </MagneticButton>
           <a
             href={profile.github}
