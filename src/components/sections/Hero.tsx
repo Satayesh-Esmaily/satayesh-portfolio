@@ -17,7 +17,7 @@ export function Hero() {
       <Scene />
 
       {/* readability scrim so text stays legible over the 3D scene */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/10 md:bg-gradient-to-r md:from-ink md:via-ink/55 md:to-transparent" />
+      <div className="hero-scrim pointer-events-none absolute inset-0" />
 
       <div className="section-shell relative z-10 py-20">
         <motion.p
