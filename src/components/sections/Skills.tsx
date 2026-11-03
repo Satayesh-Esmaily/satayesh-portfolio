@@ -47,7 +47,7 @@ export function Skills() {
                 <div className={`pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full bg-gradient-to-br ${groupMeta[groupIndex].tone} to-transparent opacity-70 blur-2xl transition-opacity duration-500 group-hover:opacity-100`} />
                 <div className="relative flex items-start justify-between gap-4">
                   <div className="flex items-start gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-ink-soft text-accent-soft transition-colors duration-300 group-hover:border-accent-dim group-hover:bg-white">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-ink-soft text-accent-soft transition-colors duration-300 group-hover:border-accent-dim group-hover:bg-ink">
                       <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
                     </span>
                     <div>
@@ -67,7 +67,7 @@ export function Skills() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.2 }}
                       transition={{ duration: 0.3, delay: Math.min(i * 0.025, 0.2), ease: [0.16, 1, 0.3, 1] }}
-                      className="rounded-full border border-line bg-ink-soft/80 px-3 py-1.5 text-[11px] font-medium leading-tight text-paper-dim transition-colors duration-200 hover:border-accent-dim hover:bg-white hover:text-accent-soft sm:text-xs"
+                      className="rounded-full border border-line bg-ink-soft/80 px-3 py-1.5 text-[11px] font-medium leading-tight text-paper-dim transition-colors duration-200 hover:border-accent-dim hover:bg-ink hover:text-accent-soft sm:text-xs"
                     >
                       {item}
                     </motion.span>
