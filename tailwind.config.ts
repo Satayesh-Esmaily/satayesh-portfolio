@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
@@ -9,24 +10,24 @@ const config: Config = {
         // kept the same token names across every component so the whole
         // site re-themes from these two palettes alone.
         ink: {
-          DEFAULT: "#f8f7f3",
-          soft: "#f0efe8",
-          raised: "#e8e6dc",
+          DEFAULT: "rgb(var(--color-ink) / <alpha-value>)",
+          soft: "rgb(var(--color-ink-soft) / <alpha-value>)",
+          raised: "rgb(var(--color-ink-raised) / <alpha-value>)",
         },
         paper: {
-          DEFAULT: "#16161c",
-          dim: "#5c5c68",
-          faint: "#8b8b96",
+          DEFAULT: "rgb(var(--color-paper) / <alpha-value>)",
+          dim: "rgb(var(--color-paper-dim) / <alpha-value>)",
+          faint: "rgb(var(--color-paper-faint) / <alpha-value>)",
         },
         accent: {
-          DEFAULT: "#4f46e5",
-          soft: "#4338ca",
-          dim: "#c7cafe",
+          DEFAULT: "rgb(var(--color-accent) / <alpha-value>)",
+          soft: "rgb(var(--color-accent-soft) / <alpha-value>)",
+          dim: "rgb(var(--color-accent-dim) / <alpha-value>)",
         },
         signal: {
-          DEFAULT: "#0d9488",
+          DEFAULT: "rgb(var(--color-signal) / <alpha-value>)",
         },
-        line: "rgba(22,22,28,0.1)",
+        line: "rgb(var(--color-line) / calc(<alpha-value> * var(--line-opacity)))",
       },
       fontFamily: {
         display: ["var(--font-display)", "sans-serif"],
@@ -35,7 +36,7 @@ const config: Config = {
       },
       backgroundImage: {
         "grid-faint":
-          "linear-gradient(rgba(22,22,28,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(22,22,28,0.05) 1px, transparent 1px)",
+          "linear-gradient(rgb(var(--color-paper) / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--color-paper) / 0.05) 1px, transparent 1px)",
       },
       backgroundSize: {
         grid: "56px 56px",
