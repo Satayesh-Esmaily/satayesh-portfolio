@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { navLinks, profile } from "@/lib/data";
 import { useActiveSection } from "@/hooks/useActiveSection";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [dark, setDark] = useState(false);
   const active = useActiveSection(navLinks.map((l) => l.href.replace("#", "")));
 
   useEffect(() => {
@@ -17,6 +18,21 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  function toggleTheme() {
+    const nextDark = !document.documentElement.classList.contains("dark");
+    document.documentElement.classList.toggle("dark", nextDark);
+    setDark(nextDark);
+    try {
+      localStorage.setItem("portfolio-theme", nextDark ? "dark" : "light");
+    } catch {
+      // Theme still changes for this session when storage is unavailable.
+    }
+  }
 
   return (
     <header
@@ -59,14 +75,36 @@ export function Navbar() {
           })}
         </ul>
 
-        <button
-          onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-paper md:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="relative flex h-9 w-[68px] items-center rounded-full border border-line bg-ink-raised/70 px-[3px] transition-colors hover:bg-ink-raised"
+            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+            aria-pressed={dark}
+            title={dark ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            <Sun size={14} className={`absolute left-[9px] transition-opacity ${dark ? "text-paper-faint" : "text-paper-faint/60"}`} aria-hidden="true" />
+            <Moon size={14} className={`absolute right-[9px] transition-opacity ${dark ? "text-paper-faint/60" : "text-paper-faint"}`} aria-hidden="true" />
+            <motion.span
+              animate={{ x: dark ? 32 : 0 }}
+              transition={{ type: "spring", stiffness: 420, damping: 30 }}
+              className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full bg-paper text-ink shadow-sm"
+              aria-hidden="true"
+            >
+              {dark ? <Moon size={14} /> : <Sun size={14} />}
+            </motion.span>
+          </button>
+
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-paper md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>
