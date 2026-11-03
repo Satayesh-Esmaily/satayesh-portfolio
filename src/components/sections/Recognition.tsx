@@ -15,7 +15,7 @@ export function Recognition() {
         <div className="mt-16 grid gap-5 lg:grid-cols-12 lg:gap-6">
           {/* Award — credential feature */}
           <Reveal className="lg:col-span-5">
-            <div className="group relative flex h-full min-h-[290px] flex-col justify-between overflow-hidden rounded-[1.6rem] bg-paper p-7 text-ink shadow-[0_18px_55px_rgba(22,22,28,0.14)] sm:p-9">
+            <div className="group relative flex h-full min-h-[290px] flex-col justify-between overflow-hidden rounded-[1.6rem] bg-paper p-7 text-ink shadow-[0_18px_55px_rgba(22,22,28,0.14)] dark:bg-[#16161c] dark:text-white sm:p-9">
               <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/10" />
               <div className="pointer-events-none absolute -right-5 -top-9 h-44 w-44 rounded-full border border-white/10" />
               <div className="pointer-events-none absolute bottom-0 right-0 h-44 w-44 bg-gradient-to-tl from-indigo-500/20 to-transparent blur-2xl" />
@@ -52,7 +52,7 @@ export function Recognition() {
 
           {/* Volunteer */}
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="group relative flex h-full min-h-[290px] flex-col justify-between overflow-hidden rounded-[1.6rem] border border-line bg-white p-7 transition-shadow duration-300 hover:shadow-[0_18px_48px_rgba(22,22,28,0.08)] sm:p-9">
+            <div className="group relative flex h-full min-h-[290px] flex-col justify-between overflow-hidden rounded-[1.6rem] border border-line bg-ink p-7 transition-shadow duration-300 hover:shadow-[0_18px_48px_rgba(22,22,28,0.08)] sm:p-9">
               <div className="absolute bottom-0 left-0 top-0 w-1 bg-gradient-to-b from-teal-400 via-accent/60 to-transparent" />
               <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-signal/5 blur-3xl transition-opacity duration-300 group-hover:opacity-100" />
               <div className="relative">
@@ -80,7 +80,7 @@ export function Recognition() {
             <div className="relative overflow-hidden rounded-[1.6rem] border border-line bg-ink-soft p-6 sm:p-8">
               <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
                 <div className="flex items-center gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-accent-soft">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ink text-accent-soft">
                     <Globe2 size={21} strokeWidth={1.7} aria-hidden="true" />
                   </span>
                   <div>
@@ -92,7 +92,7 @@ export function Recognition() {
                 {languages.map((lang) => (
                   <div
                     key={lang.name}
-                    className="flex items-center justify-between gap-5 rounded-xl border border-line bg-white/70 px-5 py-4 transition-colors duration-200 hover:border-accent-dim hover:bg-white"
+                    className="flex items-center justify-between gap-5 rounded-xl border border-line bg-ink/70 px-5 py-4 transition-colors duration-200 hover:border-accent-dim hover:bg-ink"
                   >
                     <span className="font-display text-base font-medium text-paper">{lang.name}</span>
                     <span className="rounded-full bg-ink-soft px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-paper-dim">{lang.level}</span>
