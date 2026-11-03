@@ -34,7 +34,7 @@ export function Skills() {
               key={group.id}
               delay={groupIndex * 0.06}
               y={22}
-              className={groupIndex === 0 ? "sm:col-span-2 lg:col-span-7" : groupIndex === 3 ? "lg:col-span-7" : groupIndex === 4 ? "lg:col-span-5" : "lg:col-span-5"}
+              className={groupIndex === 0 ? "sm:col-span-2 lg:col-span-7" : groupIndex === 3 ? "lg:col-span-7" : groupIndex === 4 ? "lg:col-span-12" : "lg:col-span-5"}
             >
               {(() => {
                 const Icon = groupMeta[groupIndex].icon;
