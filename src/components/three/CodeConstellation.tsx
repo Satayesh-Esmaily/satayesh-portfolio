@@ -8,6 +8,7 @@ import * as THREE from "three";
 interface CodeConstellationProps {
   reducedMotion: boolean;
   isMobile: boolean;
+  isDark: boolean;
   pointer: React.MutableRefObject<{ x: number; y: number }>;
 }
 
@@ -71,7 +72,7 @@ function Connections({ nodes }: { nodes: THREE.Vector3[] }) {
   );
 }
 
-function Glyphs({ reducedMotion }: { reducedMotion: boolean }) {
+function Glyphs({ reducedMotion, isDark }: { reducedMotion: boolean; isDark: boolean }) {
   const positions = useMemo(
     () => [
       new THREE.Vector3(-2.4, 1.1, 0.6),
@@ -95,7 +96,7 @@ function Glyphs({ reducedMotion }: { reducedMotion: boolean }) {
           floatIntensity={reducedMotion ? 0 : 1}
           rotationIntensity={reducedMotion ? 0 : 0.3}
         >
-          <Text position={pos} fontSize={0.34} color={INK_TEXT} anchorX="center" anchorY="middle" fillOpacity={0.4}>
+          <Text position={pos} fontSize={0.34} color={isDark ? "#dbe4ff" : INK_TEXT} anchorX="center" anchorY="middle" fillOpacity={isDark ? 0.56 : 0.4}>
             {GLYPHS[i % GLYPHS.length]}
           </Text>
         </Float>
@@ -234,7 +235,7 @@ function AmbientParticles() {
   );
 }
 
-export function CodeConstellation({ reducedMotion, isMobile, pointer }: CodeConstellationProps) {
+export function CodeConstellation({ reducedMotion, isMobile, isDark, pointer }: CodeConstellationProps) {
   const group = useRef<THREE.Group>(null);
   const { camera } = useThree();
   const nodeCount = isMobile ? 18 : 30;
@@ -265,7 +266,7 @@ export function CodeConstellation({ reducedMotion, isMobile, pointer }: CodeCons
         <Nodes nodes={nodes} />
       </group>
 
-      <Glyphs reducedMotion={reducedMotion} />
+      <Glyphs reducedMotion={reducedMotion} isDark={isDark} />
       <FloatingShapes reducedMotion={reducedMotion} isMobile={isMobile} />
       {!isMobile && <DeveloperBot reducedMotion={reducedMotion} />}
       {!isMobile && <AmbientParticles />}
