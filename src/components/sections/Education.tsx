@@ -25,12 +25,12 @@ export function Education() {
                       <span className="font-mono text-[11px] font-medium tracking-tight text-paper-dim sm:text-xs">{item.period}</span>
                     </div>
 
-                    <div className="relative rounded-2xl border border-line bg-ink-soft/80 p-5 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-accent-dim group-hover:bg-white group-hover:shadow-[0_14px_38px_rgba(22,22,28,0.07)] sm:p-6">
+                    <div className="relative rounded-2xl border border-line bg-ink-soft/80 p-5 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-accent-dim group-hover:bg-ink group-hover:shadow-[0_14px_38px_rgba(22,22,28,0.07)] sm:p-6">
                       <span className="absolute -left-[1.79rem] top-6 z-10 flex h-3 w-3 items-center justify-center rounded-full border-[3px] border-ink bg-accent-soft ring-4 ring-ink sm:-left-[2.29rem]">
                         <span className="h-1 w-1 rounded-full bg-white" />
                       </span>
                       <div className="flex items-start gap-4">
-                        <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-accent-soft sm:flex">
+                        <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink text-accent-soft sm:flex">
                           {item.focus ? <BookOpen size={18} strokeWidth={1.7} /> : <GraduationCap size={19} strokeWidth={1.7} />}
                         </span>
                         <div className="min-w-0 flex-1">
@@ -51,7 +51,7 @@ export function Education() {
           </div>
 
           <Reveal delay={0.18} y={18} className="lg:pt-7">
-            <aside className="relative overflow-hidden rounded-[1.5rem] bg-paper p-7 text-ink sm:p-8 lg:sticky lg:top-28">
+            <aside className="relative overflow-hidden rounded-[1.5rem] bg-paper p-7 text-ink dark:bg-[#16161c] dark:text-white sm:p-8 lg:sticky lg:top-28">
               <div className="absolute -right-12 -top-14 h-44 w-44 rounded-full border border-white/10" />
               <div className="absolute -right-5 -top-7 h-28 w-28 rounded-full border border-white/10" />
               <div className="relative">
