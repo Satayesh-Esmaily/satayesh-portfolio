@@ -4,6 +4,34 @@
 
 :root {
   color-scheme: light;
+  --color-ink: 248 247 243;
+  --color-ink-soft: 240 239 232;
+  --color-ink-raised: 232 230 220;
+  --color-paper: 22 22 28;
+  --color-paper-dim: 92 92 104;
+  --color-paper-faint: 139 139 150;
+  --color-accent: 79 70 229;
+  --color-accent-soft: 67 56 202;
+  --color-accent-dim: 199 202 254;
+  --color-signal: 13 148 136;
+  --color-line: 22 22 28;
+  --line-opacity: 0.1;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-ink: 15 17 23;
+  --color-ink-soft: 22 25 33;
+  --color-ink-raised: 32 36 47;
+  --color-paper: 240 242 248;
+  --color-paper-dim: 177 182 196;
+  --color-paper-faint: 132 139 156;
+  --color-accent: 129 140 248;
+  --color-accent-soft: 165 180 252;
+  --color-accent-dim: 74 78 135;
+  --color-signal: 45 212 191;
+  --color-line: 220 225 240;
+  --line-opacity: 0.13;
 }
 
 html {
@@ -28,11 +56,83 @@ body {
   @apply bg-ink text-paper font-body antialiased;
   background-image: radial-gradient(circle at 12% 8%, rgba(79, 70, 229, 0.09), transparent 42%),
     radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.07), transparent 46%);
+  transition: background-color 300ms ease, color 300ms ease;
 }
+
+.dark body {
+  background-color: #0f1117;
+  color: #f0f2f8;
+  background-image: radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.11), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(20, 184, 166, 0.08), transparent 46%);
+}
+
+.hero-scrim {
+  background-image: linear-gradient(
+    to top,
+    rgb(var(--color-ink) / 1),
+    rgb(var(--color-ink) / 0.3),
+    rgb(var(--color-ink) / 0.1)
+  );
+}
+
+@media (min-width: 768px) {
+  .hero-scrim {
+    background-image: linear-gradient(
+      to right,
+      rgb(var(--color-ink) / 1),
+      rgb(var(--color-ink) / 0.55),
+      transparent
+    );
+  }
+}
+
+/* Keep theme tokens live even when the dev server has cached old Tailwind output. */
+.dark [class~="bg-ink"] { background-color: rgb(var(--color-ink)) !important; }
+.dark [class~="bg-ink/70"] { background-color: rgb(var(--color-ink) / 0.7) !important; }
+.dark [class~="bg-ink/90"] { background-color: rgb(var(--color-ink) / 0.9) !important; }
+.dark [class~="bg-ink/95"] { background-color: rgb(var(--color-ink) / 0.95) !important; }
+.dark [class~="bg-ink-soft"] { background-color: rgb(var(--color-ink-soft)) !important; }
+.dark [class~="bg-ink-soft/80"] { background-color: rgb(var(--color-ink-soft) / 0.8) !important; }
+.dark [class~="bg-ink-raised"] { background-color: rgb(var(--color-ink-raised)) !important; }
+.dark [class~="bg-ink-raised/40"] { background-color: rgb(var(--color-ink-raised) / 0.4) !important; }
+.dark [class~="bg-ink-raised/70"] { background-color: rgb(var(--color-ink-raised) / 0.7) !important; }
+.dark [class~="bg-paper"] { background-color: #16161c !important; }
+.dark [class~="text-ink"] { color: #f0f2f8 !important; }
+.dark [class~="text-paper"] { color: rgb(var(--color-paper)) !important; }
+.dark [class~="text-paper-dim"] { color: rgb(var(--color-paper-dim)) !important; }
+.dark [class~="text-paper-faint"] { color: rgb(var(--color-paper-faint)) !important; }
+.dark [class~="text-accent"] { color: rgb(var(--color-accent)) !important; }
+.dark [class~="text-accent-soft"] { color: rgb(var(--color-accent-soft)) !important; }
+.dark [class~="text-accent-dim"] { color: rgb(var(--color-accent-dim)) !important; }
+.dark [class~="bg-accent"] { background-color: rgb(var(--color-accent)) !important; }
+.dark [class~="bg-accent-soft"] { background-color: rgb(var(--color-accent-soft)) !important; }
+.dark [class~="bg-accent-dim"] { background-color: rgb(var(--color-accent-dim)) !important; }
+.dark [class~="bg-signal"] { background-color: rgb(var(--color-signal)) !important; }
+.dark [class~="bg-signal/5"] { background-color: rgb(var(--color-signal) / 0.05) !important; }
+.dark [class~="border-line"] { border-color: rgb(var(--color-line) / var(--line-opacity)) !important; }
+.dark [class~="border-line/80"] { border-color: rgb(var(--color-line) / calc(var(--line-opacity) * 0.8)) !important; }
+.dark [class~="border-accent-dim"] { border-color: rgb(var(--color-accent-dim)) !important; }
+.dark [class~="border-accent-soft"] { border-color: rgb(var(--color-accent-soft)) !important; }
+.dark [class~="border-accent-soft/60"] { border-color: rgb(var(--color-accent-soft) / 0.6) !important; }
+.dark [class~="border-ink"] { border-color: rgb(var(--color-ink)) !important; }
+.dark [class~="bg-line"] { background-color: rgb(var(--color-line) / var(--line-opacity)) !important; }
+.dark [class~="text-line"] { color: rgb(var(--color-line) / var(--line-opacity)) !important; }
+.dark [class~="text-signal"] { color: rgb(var(--color-signal)) !important; }
+.dark [class~="text-paper-faint/60"] { color: rgb(var(--color-paper-faint) / 0.6) !important; }
+.dark [class~="hover:bg-ink-raised"]:hover { background-color: rgb(var(--color-ink-raised)) !important; }
+.dark [class~="hover:bg-ink"]:hover,
+.dark .group:hover [class~="group-hover:bg-ink"] { background-color: rgb(var(--color-ink)) !important; }
+.dark [class~="hover:text-paper"]:hover { color: rgb(var(--color-paper)) !important; }
+.dark [class~="hover:text-accent-soft"]:hover { color: rgb(var(--color-accent-soft)) !important; }
 
 ::selection {
   background: rgba(79, 70, 229, 0.18);
   color: #16161c;
+}
+
+.dark ::selection {
+  background: rgba(129, 140, 248, 0.32);
+  color: #fff;
 }
 
 /* Visible, deliberate focus states everywhere */
@@ -40,6 +140,10 @@ body {
   outline: 2px solid #4338ca;
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: #a5b4fc;
 }
 
 ::-webkit-scrollbar {
@@ -55,6 +159,19 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #c3c1b3;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0f1117;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #343847;
+  border-color: #0f1117;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #4a5062;
 }
 
 .section-shell {
