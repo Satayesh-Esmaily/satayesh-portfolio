@@ -13,8 +13,8 @@ const IdentityOrb = dynamic(() => import("@/components/three/IdentityOrb").then(
 export function About() {
   return (
     <section id="about" className="relative py-28 sm:py-36">
-      <div className="section-shell grid min-w-0 grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-16">
-        <div className="min-w-0">
+      <div className="section-shell grid min-w-0 grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-stretch lg:gap-16">
+        <div className="flex min-w-0 h-full flex-col">
           <SectionHeading eyebrow="About" title="Building with intention, not just syntax." />
           <Reveal delay={0.16}>
             <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-paper-dim sm:text-lg">
@@ -32,6 +32,28 @@ export function About() {
                   {tag}
                 </span>
               ))}
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.32} className="mt-16 lg:mt-auto lg:pt-16">
+            <div className="border-t border-line pt-6">
+              <div className="mb-5 flex items-center justify-between gap-4">
+                <p className="eyebrow">Working principles</p>
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper-faint">01—03</span>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {[
+                  { number: "01", title: "Build", text: "Clear interfaces with thoughtful details." },
+                  { number: "02", title: "Learn", text: "Growing through React, Python, and robotics." },
+                  { number: "03", title: "Improve", text: "Testing, debugging, and refining the experience." },
+                ].map((principle) => (
+                  <div key={principle.number} className="rounded-2xl border border-line bg-ink-soft/60 p-4">
+                    <span className="font-mono text-[10px] text-accent-soft">{principle.number}</span>
+                    <h3 className="mt-5 font-display text-base font-semibold text-paper">{principle.title}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-paper-dim">{principle.text}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </Reveal>
         </div>
