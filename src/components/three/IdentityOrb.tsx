@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { useFrame } from "@react-three/fiber";
 import { Float, Text } from "@react-three/drei";
@@ -27,7 +27,7 @@ function Core({ reducedMotion }: { reducedMotion: boolean }) {
   );
 }
 
-function OrbitingTags({ reducedMotion }: { reducedMotion: boolean }) {
+function OrbitingTags({ reducedMotion, isDark }: { reducedMotion: boolean; isDark: boolean }) {
   const group = useRef<THREE.Group>(null);
   const radius = 2.1;
 
@@ -66,10 +66,10 @@ function OrbitingTags({ reducedMotion }: { reducedMotion: boolean }) {
               <Text
                 position={[0, 0.24, 0]}
                 fontSize={0.18}
-                color="#16161c"
+                color={isDark ? "#dbe4ff" : "#16161c"}
                 anchorX="center"
                 anchorY="middle"
-                fillOpacity={0.75}
+                fillOpacity={isDark ? 0.9 : 0.75}
               >
                 {item.tag}
               </Text>
@@ -111,6 +111,18 @@ function Rings() {
 
 export function IdentityOrb() {
   const reducedMotion = useReducedMotion();
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const updateTheme = () => setIsDark(root.classList.contains("dark"));
+
+    updateTheme();
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="h-64 w-full overflow-hidden rounded-2xl border border-line bg-ink sm:h-72">
@@ -121,7 +133,7 @@ export function IdentityOrb() {
           <hemisphereLight args={["#ffffff", "#e8e6dc", 0.7]} />
           <Core reducedMotion={reducedMotion} />
           <Rings />
-          <OrbitingTags reducedMotion={reducedMotion} />
+          <OrbitingTags reducedMotion={reducedMotion} isDark={isDark} />
         </Canvas>
       </Suspense>
     </div>
