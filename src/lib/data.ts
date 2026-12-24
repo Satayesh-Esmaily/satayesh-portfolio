@@ -156,6 +156,11 @@ export const languages = [
 export const codeSnippet = `const developer = {
   name: "Satayesh Esmaily",
   role: "Frontend Developer",
-  passion: ["React", "Next.js", "Python", "Three.js"],
-  mindset: "Build. Learn. Improve."
+  passion: [
+    "React",
+    "Next.js",
+    "Python",
+    "Three.js",
+  ],
+  mindset: "Build. Learn. Improve.",
 };`;
