@@ -26,7 +26,7 @@ export function CodeWindow() {
   return (
     <div
       ref={ref}
-      className="w-full max-w-lg overflow-hidden rounded-[1.35rem] border border-line bg-ink-soft/95 shadow-[0_30px_80px_-30px_rgba(124,138,255,0.25)] backdrop-blur-sm"
+      className="min-w-0 w-full max-w-lg overflow-hidden rounded-[1.35rem] border border-line bg-ink-soft/95 shadow-[0_30px_80px_-30px_rgba(124,138,255,0.25)] backdrop-blur-sm"
     >
       <div className="flex h-14 items-center gap-2 border-b border-line px-5">
         <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/70" />
@@ -34,7 +34,7 @@ export function CodeWindow() {
         <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/70" />
         <span className="ml-2.5 font-mono text-[13px] font-medium tracking-tight text-paper-dim">developer.ts</span>
       </div>
-      <pre className="overflow-x-auto whitespace-pre px-6 py-7 font-mono text-[12px] leading-7 tracking-[-0.01em] text-paper-dim sm:text-[13px]">
+      <pre className="max-w-full overflow-x-auto whitespace-pre-wrap px-6 py-7 font-mono text-[12px] leading-7 tracking-[-0.01em] text-paper-dim sm:text-[13px]">
         {typed}
         <motion.span
           animate={{ opacity: [1, 0] }}
