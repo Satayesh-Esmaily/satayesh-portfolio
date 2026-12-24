@@ -69,7 +69,7 @@ export function Hero() {
           <MagneticButton href="#contact" variant="ghost">
             Contact Me
           </MagneticButton>
-          <MagneticButton href="/Satayesh_Esmaily_CV%20.pdf" download="Satayesh_Esmaily_CV.pdf" variant="ghost">
+          <MagneticButton href="/Satayesh_Esmaily_CV.pdf" download="Satayesh_Esmaily_CV.pdf" variant="ghost">
             Download CV
             <Download size={16} />
           </MagneticButton>
