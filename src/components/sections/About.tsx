@@ -13,11 +13,11 @@ const IdentityOrb = dynamic(() => import("@/components/three/IdentityOrb").then(
 export function About() {
   return (
     <section id="about" className="relative py-28 sm:py-36">
-      <div className="section-shell grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
-        <div>
+      <div className="section-shell grid min-w-0 grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-16">
+        <div className="min-w-0">
           <SectionHeading eyebrow="About" title="Building with intention, not just syntax." />
           <Reveal delay={0.16}>
-            <p className="mt-6 max-w-xl text-balance text-base leading-relaxed text-paper-dim sm:text-lg">
+            <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-paper-dim sm:text-lg">
               {profile.summary}
             </p>
           </Reveal>
@@ -36,11 +36,11 @@ export function About() {
           </Reveal>
         </div>
 
-        <div className="flex flex-col gap-6">
+        <div className="min-w-0 flex flex-col gap-6">
           <Reveal delay={0.18}>
             <IdentityOrb />
           </Reveal>
-          <Reveal delay={0.26} className="flex justify-center lg:justify-end">
+          <Reveal delay={0.26} className="flex min-w-0 justify-center lg:justify-end">
             <CodeWindow />
           </Reveal>
         </div>
