@@ -37,21 +37,24 @@ export function Skills() {
               className={groupIndex === 0 ? "sm:col-span-2 lg:col-span-7" : groupIndex === 3 ? "lg:col-span-7" : groupIndex === 4 ? "lg:col-span-12" : "lg:col-span-5"}
             >
               {(() => {
-                const Icon = groupMeta[groupIndex].icon;
+                const meta = groupMeta[groupIndex];
+                if (!meta) return null;
+
+                const Icon = meta.icon;
                 return (
               <motion.div
                 whileHover={{ y: -3 }}
                 transition={{ type: "spring", stiffness: 300, damping: 26 }}
                 className="group relative flex h-full min-h-[220px] flex-col overflow-hidden rounded-[1.4rem] border border-line/80 bg-ink/95 p-6 shadow-[0_8px_30px_rgba(22,22,28,0.045)] transition-[border-color,box-shadow] duration-300 hover:border-accent-dim hover:shadow-[0_18px_48px_rgba(22,22,28,0.09)] sm:p-7"
               >
-                <div className={`pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full bg-gradient-to-br ${groupMeta[groupIndex].tone} to-transparent opacity-70 blur-2xl transition-opacity duration-500 group-hover:opacity-100`} />
+                <div className={`pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full bg-gradient-to-br ${meta.tone} to-transparent opacity-70 blur-2xl transition-opacity duration-500 group-hover:opacity-100`} />
                 <div className="relative flex items-start justify-between gap-4">
                   <div className="flex items-start gap-4">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-ink-soft text-accent-soft transition-colors duration-300 group-hover:border-accent-dim group-hover:bg-ink">
                       <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper-faint">0{groupIndex + 1} <span className="mx-1.5 text-accent-dim">/</span> {groupMeta[groupIndex].subtitle}</p>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper-faint">0{groupIndex + 1} <span className="mx-1.5 text-accent-dim">/</span> {meta.subtitle}</p>
                       <h3 className="mt-1.5 font-display text-lg font-semibold tracking-tight text-paper sm:text-xl">{group.label}</h3>
                     </div>
                   </div>
