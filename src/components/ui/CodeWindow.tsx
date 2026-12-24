@@ -32,18 +32,28 @@ export function CodeWindow() {
         <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/70" />
-        <span className="ml-2.5 font-mono text-[13px] font-medium tracking-tight text-paper-dim">developer.ts</span>
+        <div className="ml-2.5 flex items-center gap-2 font-mono text-[13px] font-medium tracking-tight text-paper-dim">
+          <span>developer.ts</span>
+          <span className="rounded border border-line px-1.5 py-0.5 text-[9px] font-normal uppercase tracking-wider text-paper-faint">TS</span>
+        </div>
       </div>
-      <pre className="max-w-full overflow-x-auto whitespace-pre-wrap px-6 py-7 font-mono text-[12px] leading-7 tracking-[-0.01em] text-paper-dim sm:text-[13px]">
-        {typed}
-        <motion.span
-          animate={{ opacity: [1, 0] }}
-          transition={{ duration: 0.8, repeat: Infinity, repeatType: "reverse" }}
-          className="text-accent-soft"
-        >
-          _
-        </motion.span>
-      </pre>
+      <div className="overflow-x-auto">
+        <pre className="px-5 py-6 font-mono text-[12px] leading-7 tracking-[-0.01em] text-paper-dim sm:px-6 sm:text-[13px]"><code className="block min-w-max">
+          {typed.split("\n").map((line, index) => (
+            <span key={`${index}-${line}`} className="flex">
+              <span className="mr-5 w-5 shrink-0 select-none text-right text-[10px] text-paper-faint/45">{String(index + 1).padStart(2, "0")}</span>
+              <span>{line || " "}</span>
+            </span>
+          ))}
+          <motion.span
+            animate={{ opacity: [1, 0] }}
+            transition={{ duration: 0.8, repeat: Infinity, repeatType: "reverse" }}
+            className="ml-10 text-accent-soft"
+          >
+            _
+          </motion.span>
+        </code></pre>
+      </div>
     </div>
   );
 }
